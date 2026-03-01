@@ -5026,6 +5026,47 @@
         "x-immich-state": "Stable"
       }
     },
+    "/culling/statistics": {
+      "get": {
+        "description": "Returns counts of timeline assets grouped by star rating (1–5) and unrated.",
+        "operationId": "getCullingStatistics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CullingStatisticsResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Get culling statistics",
+        "tags": [
+          "Culling"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v1",
+            "state": "Added"
+          }
+        ],
+        "x-immich-permission": "asset.statistics"
+      }
+    },
     "/download/archive": {
       "post": {
         "description": "Download a ZIP archive containing the specified assets. The assets must have been previously requested via the \"getDownloadInfo\" endpoint.",
@@ -15194,6 +15235,10 @@
       "description": "An album is a collection of assets that can be shared with other users or via shared links."
     },
     {
+      "name": "Culling",
+      "description": "Endpoints for the culling workflow, including statistics about asset ratings."
+    },
+    {
       "name": "API keys",
       "description": "An api key can be used to programmatically access the Immich API."
     },
@@ -17624,6 +17669,27 @@
           "width",
           "x",
           "y"
+        ],
+        "type": "object"
+      },
+      "CullingStatisticsResponseDto": {
+        "properties": {
+          "byRating": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RatingCountDto"
+              }
+            ],
+            "description": "Count of timeline assets per star rating (1–5)"
+          },
+          "unrated": {
+            "description": "Number of timeline assets with no rating",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "byRating",
+          "unrated"
         ],
         "type": "object"
       },
@@ -20890,6 +20956,33 @@
             "type": "boolean"
           }
         },
+        "type": "object"
+      },
+      "RatingCountDto": {
+        "properties": {
+          "1": {
+            "type": "integer"
+          },
+          "2": {
+            "type": "integer"
+          },
+          "3": {
+            "type": "integer"
+          },
+          "4": {
+            "type": "integer"
+          },
+          "5": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
         "type": "object"
       },
       "RatingsResponse": {

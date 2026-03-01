@@ -131,6 +131,10 @@ export const Route = {
   viewUser: ({ id }: { id: string }) => `/admin/users/${id}`,
   editUser: ({ id }: { id: string }) => `/admin/users/${id}/edit`,
 
+  // culling
+  culling: () => '/culling',
+  cullingByRating: () => '/culling/rating',
+
   // utilities
   utilities: () => '/utilities',
   duplicatesUtility: (params?: { index?: number }) => '/utilities/duplicates' + asQueryString(params),

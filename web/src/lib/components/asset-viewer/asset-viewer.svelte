@@ -76,7 +76,7 @@
   }
 
   let {
-    cursor,
+    cursor = $bindable(),
     showNavigation = true,
     withStacked = false,
     isShared = false,

@@ -8,6 +8,7 @@ import { AuthAdminController } from 'src/controllers/auth-admin.controller';
 import { AuthController } from 'src/controllers/auth.controller';
 import { DatabaseBackupController } from 'src/controllers/database-backup.controller';
 import { DownloadController } from 'src/controllers/download.controller';
+import { CullingController } from 'src/controllers/culling.controller';
 import { DuplicateController } from 'src/controllers/duplicate.controller';
 import { FaceController } from 'src/controllers/face.controller';
 import { JobController } from 'src/controllers/job.controller';
@@ -42,6 +43,7 @@ export const controllers = [
   ApiKeyController,
   ActivityController,
   AlbumController,
+  CullingController,
   AppController,
   AssetController,
   AssetMediaController,

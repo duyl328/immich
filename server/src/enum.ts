@@ -845,6 +845,7 @@ export enum CronJob {
 export enum ApiTag {
   Activities = 'Activities',
   Albums = 'Albums',
+  Culling = 'Culling',
   ApiKeys = 'API keys',
   Authentication = 'Authentication',
   AuthenticationAdmin = 'Authentication (admin)',

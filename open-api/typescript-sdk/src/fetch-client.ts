@@ -1130,6 +1130,19 @@ export type ValidateAccessTokenResponseDto = {
     /** Authentication status */
     authStatus: boolean;
 };
+export type RatingCountDto = {
+    "1": number;
+    "2": number;
+    "3": number;
+    "4": number;
+    "5": number;
+};
+export type CullingStatisticsResponseDto = {
+    /** Count of timeline assets per star rating (1–5) */
+    byRating: RatingCountDto;
+    /** Number of timeline assets with no rating */
+    unrated: number;
+};
 export type DownloadArchiveDto = {
     /** Asset IDs */
     assetIds: string[];
@@ -4466,6 +4479,17 @@ export function validateAccessToken(opts?: Oazapfts.RequestOpts) {
     }>("/auth/validateToken", {
         ...opts,
         method: "POST"
+    }));
+}
+/**
+ * Get culling statistics
+ */
+export function getCullingStatistics(opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: CullingStatisticsResponseDto;
+    }>("/culling/statistics", {
+        ...opts
     }));
 }
 /**
